@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+
+<title>Completar la Oración II unidad</title>
+
+<style>
+
+/* COLORES UNI */
+:root{
+	--azul-principal: #0f3b82;
+	--azul-claro: #1d4ed8;
+	--fondo: #f1f5f9;
+	--blanco: #ffffff;
+}
+
+/* GENERAL */
+body{
+	font-family: 'Segoe UI', Arial, sans-serif;
+	background-color: var(--fondo);
+	margin: 0;
+	padding: 0;
+	color: #1e293b;
+}
+
+/* HEADER */
+header{
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	background: linear-gradient(90deg, var(--azul-principal), var(--azul-claro));
+	padding: 15px 25px;
+	color: white;
+}
+
+.logo{
+	width: 60px;
+}
+
+header h1{
+	margin: 0;
+	font-size: 20px;
+}
+
+/* NAV */
+.NavButtonBar{
+	background-color: var(--azul-principal);
+	text-align: center;
+	padding: 10px;
+}
+
+.NavButton{
+	background: transparent;
+	color: white;
+	border: 1px solid white;
+	padding: 5px 10px;
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+.NavButton:hover{
+	background: white;
+	color: var(--azul-principal);
+}
+
+/* TITULO */
+.Titles{
+	text-align: center;
+	margin-top: 20px;
+}
+
+.ExerciseTitle{
+	color: var(--azul-principal);
+}
+
+/* CAJAS */
+.StdDiv, .ExerciseContainer{
+	background: var(--blanco);
+	border-radius: 15px;
+	padding: 20px;
+	margin: 20px auto;
+	width: 60%;
+	box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+}
+
+/* INPUTS */
+input{
+	padding: 5px;
+	border-radius: 5px;
+	border: 1px solid #ccc;
+}
+
+/* BOTONES */
+.FuncButton{
+	background-color: var(--azul-principal);
+	color: white;
+	border: none;
+	border-radius: 8px;
+	padding: 10px 15px;
+	cursor: pointer;
+	margin: 10px;
+}
+
+.FuncButton:hover{
+	background-color: var(--azul-claro);
+}
+
+/* FEEDBACK (ARREGLADO) */
+div.Feedback {
+	background-color: #ffffff;
+	border-radius: 12px;
+	border: 2px solid var(--azul-principal);
+	padding: 20px;
+	text-align: center;
+	color: var(--azul-principal);
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 9999;
+	display: none;
+	width: 320px;
+	box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+}
+
+.FeedbackText{
+	font-size: 16px;
+	font-weight: bold;
+}
+
+/* FOOTER */
+footer{
+	margin-top: 40px;
+	background-color: var(--azul-principal);
+	color: white;
+	text-align: center;
+	padding: 12px;
+}
+
+</style>
+
+<script>
+
+// FUNCIONAMIENTO ORIGINAL (NO TOCAR)
+
+var Correct = 'Correcto!';
+var Incorrect = 'Algunas respuestas son incorrectas.';
+var YourScoreIs = 'Tu puntaje es ';
+var I = [
+["estaticas"],
+["riesgos"],
+["plan"],
+["entradas"],
+["automatizacion"]
+];
+
+function CheckAnswers(){
+	let score = 0;
+
+	for(let i=0;i<I.length;i++){
+		let val = document.getElementById("Gap"+i).value.toLowerCase().trim();
+		if(val === I[i][0]){
+			score++;
+		}
+	}
+
+	let percent = Math.floor((score/I.length)*100);
+	let mensaje = YourScoreIs + percent + "%<br>";
+
+	if(percent==100){
+		mensaje += Correct;
+	}else{
+		mensaje += Incorrect;
+	}
+
+	ShowMessage(mensaje);
+}
+
+function ShowMessage(msg){
+	document.getElementById("FeedbackContent").innerHTML = msg;
+	document.getElementById("FeedbackDiv").style.display = "block";
+}
+
+function HideFeedback(){
+	document.getElementById("FeedbackDiv").style.display = "none";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+	<img src="Logo uni.png" class="logo">
+	<h1>Prueba II Unidad Ingeniería Software II</h1>
+</header>
+
+<!-- NAV -->
+<div class="NavButtonBar">
+<button class="NavButton" onclick="history.back()">←</button>
+<button class="NavButton" onclick="location='index.htm'">Index</button>
+<button class="NavButton" onclick="location='index.htm'">→</button>
+</div>
+
+<!-- TITULO -->
+<div class="Titles">
+	<h2 class="ExerciseTitle">Completar la Oración II unidad</h2>
+</div>
+
+<!-- INSTRUCCIONES -->
+<div class="StdDiv">
+Completa los espacios y presiona "Check".
+</div>
+
+<!-- EJERCICIO -->
+<div class="ExerciseContainer">
+
+Las pruebas <input type="text" id="Gap0"> verifican el software sin ejecutarlo.<br><br>
+
+La estrategia basada en <input type="text" id="Gap1"> analiza posibles fallos.<br><br>
+
+El <input type="text" id="Gap2"> de pruebas define objetivos.<br><br>
+
+Las pruebas de caja negra se basan en <input type="text" id="Gap3"> y salidas.<br><br>
+
+La <input type="text" id="Gap4"> permite repetir pruebas automáticamente.<br><br>
+
+<button class="FuncButton" onclick="CheckAnswers()">Check</button>
+<button class="FuncButton" onclick="alert('Pista: piensa en conceptos de pruebas de software')">Hint</button>
+
+</div>
+
+<!-- FEEDBACK -->
+<div class="Feedback" id="FeedbackDiv">
+<div class="FeedbackText" id="FeedbackContent"></div>
+<button class="FuncButton" onclick="HideFeedback()">OK</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+Elaborado por: Jasson López 4T2
+</footer>
+
+</body>
+</html>
